@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Joyeux Anniversaire Ma Habichérie ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      overflow: hidden;
+      font-family: "Segoe UI", cursive, sans-serif;
+      color: #fff;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+    }
+
+    #message {
+      max-width: 800px;
+      font-size: 1.2rem;
+      line-height: 1.8rem;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 20px;
+      border-radius: 15px;
+      display: none;
+    }
+
+    #countdown {
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      padding: 10px 20px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 12px;
+    }
+
+    /* Animation des cœurs */
+    .heart {
+      position: fixed;
+      top: -10px;
+      font-size: 20px;
+      color: red;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h1>🎂 Joyeux Anniversaire Ma Habichérie ❤️</h1>
+  <div id="countdown"></div>
+  <div id="message">
+    <p>Aujourd'hui c'est l'anniversaire d'une fille très mignonne et d'une beauté non égalable par toutes les filles du monde.</p>
+    <p><strong>Joyeux anniversaire à toi, Ma Habichérie</strong> 🎉. Je te souhaite un très bon anniversaire, plein de joie et de bonheur.</p>
+    <p>Je ne pourrai jamais te remercier pour la joie que tu apportes dans ma vie et tout ce que tu fais pour moi. Chaque moment passé à tes côtés est un petit bonheur de plus.</p>
+    <p>Merci de m'avoir toujours donné de l'espoir, des encouragements et ton soutien. J'apprends quelque chose de nouveau grâce à ta gentillesse, ta compassion et ton intelligence pure et naturelle.</p>
+    <p><strong>Qu'Allah te bénisse, qu'Il n'enlève jamais Sa main de toi, qu'Il te comble de Sa grâce et qu'Il te remplisse avec plus de sagesse. Qu'Il te donne la patience et tout ce que tu mérites en ce monde et dans l'au-delà.</strong></p>
+    <p>💖 Sois heureuse 💖</p>
+  </div>
+
+  <script>
+    // --- Ultimatum (compte à rebours) ---
+    const countdownEl = document.getElementById("countdown");
+    const messageEl = document.getElementById("message");
+
+    // Date limite : 23 août 2025 à 00h00
+    const deadline = new Date("Aug 23, 2025 00:00:00").getTime();
+
+    const timer = setInterval(() => {
+      const now = new Date().getTime();
+      const t = deadline - now;
+
+      if (t <= 0) {
+        clearInterval(timer);
+        countdownEl.style.display = "none";
+        messageEl.style.display = "block";
+      } else {
+        const days = Math.floor(t / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((t % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((t % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((t % (1000 * 60)) / 1000);
+
+        countdownEl.innerHTML = 
+          `⏳ Révélation dans ${days}j ${hours}h ${minutes}m ${seconds}s`;
+      }
+    }, 1000);
+
+    // --- Génération continue des cœurs ---
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 15 + "px";
+      heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+
+    setInterval(createHeart, 300);
+  </script>
+</body>
+</html>
